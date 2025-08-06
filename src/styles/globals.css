@@ -1,0 +1,325 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url("https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap");
+
+@custom-variant dark (&:is(.dark *));
+
+/* Light Theme (Default) */
+:root {
+  --font-size: 14px;
+  --background: #ffffff;
+  --foreground: #202a44;
+  --card: #ffffff;
+  --card-foreground: #202a44;
+  --popover: #ffffff;
+  --popover-foreground: #202a44;
+  --primary: #202a44;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f4f8;
+  --secondary-foreground: #202a44;
+  --muted: #f2f4f8;
+  --muted-foreground: #717182;
+  --accent: #e9ebef;
+  --accent-foreground: #202a44;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(32, 42, 68, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #202a44;
+  --chart-1: var(--pico-primary);
+  --chart-2: var(--pico-secondary);
+  --chart-3: var(--pico-accent);
+  --chart-4: var(--pico-primary);
+  --chart-5: var(--pico-secondary);
+  --radius: 0.625rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #202a44;
+  --sidebar-primary: #202a44;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #f2f4f8;
+  --sidebar-accent-foreground: #202a44;
+  --sidebar-border: #e9ebef;
+  --sidebar-ring: #202a44;
+
+  /* Custom Bloom colors - Theme 1 (Original) */
+  --bloom-primary: #9dc3c2;
+  --bloom-secondary: #77a6b6;
+  --bloom-accent: #4d7298;
+  --bloom-dark: #202a44;
+  --bloom-light: #f2f4f8;
+}
+
+/* Dark Theme */
+.dark {
+  --background: #0a0a0a;
+  --foreground: #ffffff;
+  --card: #1a1a1a;
+  --card-foreground: #ffffff;
+  --popover: #1a1a1a;
+  --popover-foreground: #ffffff;
+  --primary: #ffffff;
+  --primary-foreground: #0a0a0a;
+  --secondary: #2a2a2a;
+  --secondary-foreground: #ffffff;
+  --muted: #2a2a2a;
+  --muted-foreground: #a0a0a0;
+  --accent: #3a3a3a;
+  --accent-foreground: #ffffff;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.1);
+  --input: #2a2a2a;
+  --input-background: #2a2a2a;
+  --switch-background: #3a3a3a;
+  --ring: #ffffff;
+  --chart-1: var(--pico-primary);
+  --chart-2: var(--pico-secondary);
+  --chart-3: var(--pico-accent);
+  --chart-4: var(--pico-primary);
+  --chart-5: var(--pico-secondary);
+  --sidebar: #0a0a0a;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #ffffff;
+  --sidebar-primary-foreground: #0a0a0a;
+  --sidebar-accent: #2a2a2a;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #3a3a3a;
+  --sidebar-ring: #ffffff;
+}
+
+/* Theme 1: Original (Default) */
+.theme-1 {
+  --pico-primary: #9dc3c2;
+  --pico-secondary: #77a6b6;
+  --pico-accent: #4d7298;
+}
+
+/* Theme 2: Green & Pink */
+.theme-2 {
+  --pico-primary: #db6c79;
+  --pico-secondary: #e05263;
+  --pico-accent: #ce4760;
+}
+
+/* Theme 3: Fresh Greens */
+.theme-3 {
+  --pico-primary: #72bda3;
+  --pico-secondary: #5e8c61;
+  --pico-accent: #4e6151;
+}
+
+/* Theme 4: Forest Greens */
+.theme-4 {
+  --pico-primary: #119822;
+  --pico-secondary: #2bc016;
+  --pico-accent: #27a700;
+}
+
+/* Theme 5: Ocean Blues */
+.theme-5 {
+  --pico-primary: #bfd7ea;
+  --pico-secondary: #91aec1;
+  --pico-accent: #508ca4;
+}
+
+/* Theme 6: Vibrant Mix */
+.theme-6 {
+  --pico-primary: #ff87ab;
+  --pico-secondary: #f191ac;
+  --pico-accent: #fcc8c2;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Custom Pico color utilities */
+  --color-pico-primary: var(--pico-primary);
+  --color-pico-secondary: var(--pico-secondary);
+  --color-pico-accent: var(--pico-accent);
+  --color-pico-dark: var(--pico-dark);
+  --color-pico-light: var(--pico-light);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Custom utilities for glassmorphism */
+@layer utilities {
+  .glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .dark .glass {
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glass-light {
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-light {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Hero background gradients */
+  .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--background) 0%,
+      var(--muted) 100%
+    );
+  }
+
+  .dark .hero-gradient {
+    background: linear-gradient(
+      135deg,
+      var(--background) 0%,
+      var(--secondary) 50%,
+      var(--muted) 100%
+    );
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .glow-hover {
+    transition: all 0.3s ease;
+  }
+
+  .glow-hover:hover {
+    box-shadow: 0 0 20px rgba(var(--bloom-primary-rgb), 0.3);
+  }
+
+  .glow-primary:hover {
+    box-shadow: 0 0 20px rgba(var(--bloom-primary-rgb), 0.3);
+  }
+
+  .glow-secondary:hover {
+    box-shadow: 0 0 20px rgba(var(--bloom-secondary-rgb), 0.3);
+  }
+
+  .glow-accent:hover {
+    box-shadow: 0 0 20px rgba(var(--bloom-accent-rgb), 0.3);
+  }
+}
